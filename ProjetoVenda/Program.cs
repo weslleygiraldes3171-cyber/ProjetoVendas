@@ -1,6 +1,9 @@
 using ProjetoVenda.view;
 using ProjetoVenda.controle;
 using QuestPDF.Infrastructure;
+using ProjetoVenda.controller;
+using ProjetoVenda.model;
+using ProjetoVenda.formulario;
 namespace ProjetoVenda
 {
     internal static class Program
@@ -11,11 +14,8 @@ namespace ProjetoVenda
         {
             QuestPDF.Settings.License = LicenseType.Community;
             ApplicationConfiguration.Initialize();
-            //0Application.Run(new frmLogin());
+            //Application.Run(new frmRelatorio());
             //Application.Run(new frmVenda());
-            //Relatorio relatorio = new Relatorio();
-            //relatorio.salvarPdf();
-            
 
             while (true)
             {

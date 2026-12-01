@@ -12,7 +12,7 @@ namespace ProjetoVenda.model
 
         public List<Item> itens {  get; set; } = new List<Item>();
 
-        public decimal total => itens.Sum(i > )
+        public decimal total => itens.Sum(i => i.subTotal);
         public string nomeFuncionario { get; set; }
     }
 }

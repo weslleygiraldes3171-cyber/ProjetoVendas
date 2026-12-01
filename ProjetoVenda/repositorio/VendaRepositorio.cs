@@ -90,7 +90,7 @@ namespace ProjetoVenda.repository
              
         }
 
-        public List<Venda> ListarVendasMes(int mes, int ano)
+        public List<Venda> listarVendasMes(int mes, int ano)
         {
             DateTime dataInicial = new DateTime(ano, mes, 1);
             DateTime dataFinal = dataInicial.AddMonths(1);
@@ -107,48 +107,47 @@ namespace ProjetoVenda.repository
 	                ON i.cod_venda = v.cod_venda
                 JOIN produtos p
 	                ON p.cod_produto = i.cod_produto
-                WHERE v.`data/hora` >= ""2026-11-01-"" AND v.`data/hora` < ""2026-12-01""
-                ORDER BY v.`data/hora`, v.cod_venda, p.cod_produto
-                ;";
+                WHERE v.`data/hora` >= @dataInicial AND v.`data/hora` < @dataFinal
+                ORDER BY v.`data/hora`, v.cod_venda, p.cod_produto;";
             using MySqlConnection conector = BandoDeDados.conexao();
             using MySqlCommand cmd = new MySqlCommand(sql, conector);
             cmd.Parameters.AddWithValue("@dataInicial", dataInicial);
             cmd.Parameters.AddWithValue("@dataFinal", dataFinal);
 
             MySqlDataReader cursor = cmd.ExecuteReader();
-            List<Venda> vendas = new List<Venda>();
+            List<Venda> listaDeVendas = new List<Venda>();
             while (cursor.Read())
             {
                 int cod_venda = cursor.GetInt32("cod_venda");
-                Venda? venda = vendas.Find(v => v.cod_venda == cod_venda);
+                Venda? venda = listaDeVendas.Find(v => v.cod_venda == cod_venda);
                 if(venda == null)
                 {
                     venda = new Venda
                     {
                         cod_venda = cursor.GetInt32("cod_venda"),
                         id_funcionario = cursor.GetInt32("id_funcionario"),
-                        registro = cursor.GetDateTime("registro"),
-                        nomeFuncionario = cursor.GetString("nomeFuncionario")
+                        registro = cursor.GetDateTime("data/hora"),
+                        nomeFuncionario = cursor.GetString("nome_funcionario")
                     };
-                    
-                    if (!cursor.IsDBNull("cod_item"))
-                    {
-                        Item item = new Item
-                        {
-                            cod_itens = cursor.GetInt32("cod_item"),
-                            cod_venda = cod_venda,
-                            cod_produto = cursor.GetInt32("id_produto"),
-                            quantidade = cursor.GetInt32("quantidade"),
-                            preco = cursor.GetInt32("preco"),
-                            nomeProduto = cursor.GetString("nome"),
-                            marca = cursor.GetString("marca")
-                        };
-                        venda.itens.Add(item);
+                    listaDeVendas.Add(venda);
+                }
 
-                    }
+                if (!cursor.IsDBNull("cod_itens"))
+                {
+                    Item item = new Item
+                    {
+                        cod_itens = cursor.GetInt32("cod_itens"),
+                        cod_venda = cod_venda,
+                        cod_produto = cursor.GetInt32("cod_produto"),
+                        quantidade = cursor.GetInt32("quantidade"),
+                        preco = cursor.GetInt32("preco"),
+                        nomeProduto = cursor.GetString("nome"),
+                        marca = cursor.GetString("marca")
+                    };
+                    venda.itens.Add(item);
                 }
             }
-            return vendas;
+            return listaDeVendas;
 
         }
     }

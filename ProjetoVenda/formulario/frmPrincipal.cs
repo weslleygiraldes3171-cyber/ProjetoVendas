@@ -1,17 +1,20 @@
-﻿using System;
+﻿using ProjetoVenda.controle;
+using ProjetoVenda.controller;
+using ProjetoVenda.formulario;
+using ProjetoVenda.model;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using ProjetoVenda.controller;
-using ProjetoVenda.model;
 
 namespace ProjetoVenda.view
 {
     public partial class frmPrincipal : Form
     {
+        private Relatorio relatorio;
         private FuncionarioControle controller;
         private Funcionario funcionario;
         public frmPrincipal()
@@ -30,6 +33,7 @@ namespace ProjetoVenda.view
             if (adm)
             {
                 this.bntCadFuncionario.Visible = false;
+                this.btnRelatorio.Visible = false;
             }
         }
         private void exibirForms(Form forms)
@@ -43,7 +47,7 @@ namespace ProjetoVenda.view
             forms.Dock = DockStyle.Fill;
 
             this.lblTitulo.Text = forms.Text;
-            
+
             painelPrincipal.Controls.Add(forms);
             forms.Show();
         }
@@ -79,6 +83,11 @@ namespace ProjetoVenda.view
             frmVenda frm = new frmVenda();
             exibirForms(frm);
         }
-        
+
+        private void btnRelatorio_Click(object sender, EventArgs e)
+        {
+            frmRelatorio frm = new frmRelatorio();
+            exibirForms(frm);
+        }
     }
 }

@@ -38,7 +38,6 @@
             txtUser.Name = "txtUser";
             txtUser.Size = new Size(184, 23);
             txtUser.TabIndex = 0;
-            txtUser.TextChanged += txtUser_TextChanged;
             // 
             // txtSenha
             // 
@@ -47,7 +46,7 @@
             txtSenha.PasswordChar = '*';
             txtSenha.Size = new Size(184, 23);
             txtSenha.TabIndex = 1;
-            txtSenha.TextChanged += txtSenha_TextChanged;
+            txtSenha.KeyPress += txtSenha_KeyPress;
             // 
             // btnEntrar
             // 
@@ -72,7 +71,6 @@
             linkLabel2.TabIndex = 4;
             linkLabel2.TabStop = true;
             linkLabel2.Text = "esqueceu a senha?";
-         
             // 
             // label3
             // 
@@ -82,7 +80,6 @@
             label3.Size = new Size(50, 15);
             label3.TabIndex = 5;
             label3.Text = "Usuário:";
-           
             // 
             // label4
             // 
@@ -92,7 +89,6 @@
             label4.Size = new Size(42, 15);
             label4.TabIndex = 5;
             label4.Text = "Senha:";
-       
             // 
             // pictureBox1
             // 
@@ -103,7 +99,6 @@
             pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox1.TabIndex = 6;
             pictureBox1.TabStop = false;
-           
             // 
             // frmLogin
             // 
@@ -125,7 +120,6 @@
             Name = "frmLogin";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Login";
-            Load += frmLogin_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();

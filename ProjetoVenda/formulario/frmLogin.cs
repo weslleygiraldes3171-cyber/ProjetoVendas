@@ -36,20 +36,12 @@ namespace ProjetoVenda.view
                     );
             }
         }
-
-        private void frmLogin_Load(object sender, EventArgs e)
+        private void txtSenha_KeyPress(object sender, KeyPressEventArgs e)
         {
-
-        }
-
-        private void txtUser_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtSenha_TextChanged(object sender, EventArgs e)
-        {
-
+            if(e.KeyChar == 13)
+            {
+                this.btnEntrar_Click(this, EventArgs.Empty);
+            }
         }
     }
 }

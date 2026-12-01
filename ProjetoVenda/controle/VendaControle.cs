@@ -37,5 +37,16 @@ namespace ProjetoVenda.controller
             vendaRepositorio.cadatrarVenda(venda);
             return true;
         }
+
+
+        public List<Venda> listarVendasMes(int mes, int ano)
+        {
+            if (mes < 1 || mes > 12)
+            {
+                throw new Exception("Mês inválido. O mês deve estar entre 1 e 12.");
+            }
+            return vendaRepositorio.listarVendasMes(mes, ano);
+        }
+
     }
 }

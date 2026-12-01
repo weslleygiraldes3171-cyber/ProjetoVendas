@@ -34,8 +34,9 @@
             label1 = new Label();
             lblFucnionario = new Label();
             panel1 = new Panel();
-            btnCadVenda = new Button();
+            btnRelatorio = new Button();
             btnUser = new Button();
+            btnCadVenda = new Button();
             btnSaida = new Button();
             panel2 = new Panel();
             lblTitulo = new Label();
@@ -89,10 +90,10 @@
             lblFucnionario.Size = new Size(165, 40);
             lblFucnionario.TabIndex = 5;
             lblFucnionario.Text = "Funcionario\r\n";
-           
             // 
             // panel1
             // 
+            panel1.Controls.Add(btnRelatorio);
             panel1.Controls.Add(btnUser);
             panel1.Controls.Add(btnCadVenda);
             panel1.Controls.Add(btnCadProduto);
@@ -105,17 +106,16 @@
             panel1.Size = new Size(223, 849);
             panel1.TabIndex = 6;
             // 
-            // btnCadVenda
+            // btnRelatorio
             // 
-            btnCadVenda.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
-            btnCadVenda.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnCadVenda.Location = new Point(27, 279);
-            btnCadVenda.Name = "btnCadVenda";
-            btnCadVenda.Size = new Size(179, 65);
-            btnCadVenda.TabIndex = 0;
-            btnCadVenda.Text = "Cadastrar Venda";
-            btnCadVenda.UseVisualStyleBackColor = true;
-            btnCadVenda.Click += btnCadVenda_Click;
+            btnRelatorio.Font = new Font("Segoe UI", 12F);
+            btnRelatorio.Location = new Point(27, 421);
+            btnRelatorio.Name = "btnRelatorio";
+            btnRelatorio.Size = new Size(179, 65);
+            btnRelatorio.TabIndex = 8;
+            btnRelatorio.Text = "Relatorio";
+            btnRelatorio.UseVisualStyleBackColor = true;
+            btnRelatorio.Click += btnRelatorio_Click;
             // 
             // btnUser
             // 
@@ -128,6 +128,18 @@
             btnUser.Text = "Perfil do Usuario";
             btnUser.UseVisualStyleBackColor = true;
             btnUser.Click += btnUser_Click;
+            // 
+            // btnCadVenda
+            // 
+            btnCadVenda.Anchor = AnchorStyles.Top | AnchorStyles.Bottom;
+            btnCadVenda.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnCadVenda.Location = new Point(27, 279);
+            btnCadVenda.Name = "btnCadVenda";
+            btnCadVenda.Size = new Size(179, 65);
+            btnCadVenda.TabIndex = 0;
+            btnCadVenda.Text = "Cadastrar Venda";
+            btnCadVenda.UseVisualStyleBackColor = true;
+            btnCadVenda.Click += btnCadVenda_Click;
             // 
             // btnSaida
             // 
@@ -159,7 +171,6 @@
             lblTitulo.TabIndex = 0;
             lblTitulo.Text = "titulo da tela ";
             lblTitulo.TextAlign = ContentAlignment.MiddleCenter;
-            
             // 
             // painelPrincipal
             // 
@@ -201,5 +212,6 @@
         private Button btnUser;
         private Button btnCadVenda;
         private Label lblTitulo;
+        private Button btnRelatorio;
     }
 }

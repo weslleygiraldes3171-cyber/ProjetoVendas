@@ -16,6 +16,9 @@
     <Compile Update="formulario\frmPerfilUsuario.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="formulario\frmRelatorio.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="formulario\frmVenda.cs">
       <SubType>Form</SubType>
     </Compile>

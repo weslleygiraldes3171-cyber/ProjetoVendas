@@ -35,7 +35,7 @@
             // 
             // BaixarRelatorio
             // 
-            BaixarRelatorio.Location = new Point(350, 276);
+            BaixarRelatorio.Location = new Point(306, 217);
             BaixarRelatorio.Name = "BaixarRelatorio";
             BaixarRelatorio.Size = new Size(162, 85);
             BaixarRelatorio.TabIndex = 0;
@@ -45,24 +45,25 @@
             // 
             // txtMes
             // 
-            txtMes.Location = new Point(261, 168);
+            txtMes.Location = new Point(207, 119);
             txtMes.Name = "txtMes";
             txtMes.PlaceholderText = "Mês";
-            txtMes.Size = new Size(94, 23);
+            txtMes.Size = new Size(146, 23);
             txtMes.TabIndex = 1;
             // 
             // txtAno
             // 
-            txtAno.Location = new Point(442, 162);
+            txtAno.Location = new Point(431, 119);
             txtAno.Name = "txtAno";
             txtAno.PlaceholderText = "Ano";
-            txtAno.Size = new Size(84, 23);
+            txtAno.Size = new Size(128, 23);
             txtAno.TabIndex = 2;
             // 
             // frmRelatorio
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.Highlight;
             ClientSize = new Size(800, 450);
             Controls.Add(txtAno);
             Controls.Add(txtMes);

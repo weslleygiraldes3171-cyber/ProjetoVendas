@@ -28,14 +28,15 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmVenda));
             cbxProduto = new ComboBox();
             lblPreco = new Label();
             lblQuantidade = new Label();
             numQuantidade = new NumericUpDown();
             btnAddVenda = new Button();
             dgvCarrinho = new DataGridView();
-            lblPrecoTotal = new Label();
             btnCadVenda = new Button();
+            lblPrecoTotal = new Label();
             ((System.ComponentModel.ISupportInitialize)numQuantidade).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvCarrinho).BeginInit();
             SuspendLayout();
@@ -99,16 +100,6 @@
             dgvCarrinho.TabIndex = 5;
             dgvCarrinho.CellContentClick += dgvCarrinho_CellContentClick;
             // 
-            // lblPrecoTotal
-            // 
-            lblPrecoTotal.Font = new Font("Segoe UI", 21.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblPrecoTotal.Location = new Point(266, 441);
-            lblPrecoTotal.Name = "lblPrecoTotal";
-            lblPrecoTotal.Size = new Size(512, 78);
-            lblPrecoTotal.TabIndex = 6;
-            lblPrecoTotal.Text = "Total de venda: ";
-            lblPrecoTotal.TextAlign = ContentAlignment.MiddleRight;
-            // 
             // btnCadVenda
             // 
             btnCadVenda.Location = new Point(322, 110);
@@ -118,6 +109,16 @@
             btnCadVenda.Text = "Cadastrar Venda";
             btnCadVenda.UseVisualStyleBackColor = true;
             btnCadVenda.Click += btnCadVenda_Click;
+            // 
+            // lblPrecoTotal
+            // 
+            lblPrecoTotal.Font = new Font("Segoe UI", 21.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPrecoTotal.Location = new Point(266, 441);
+            lblPrecoTotal.Name = "lblPrecoTotal";
+            lblPrecoTotal.Size = new Size(512, 78);
+            lblPrecoTotal.TabIndex = 6;
+            lblPrecoTotal.Text = "Total de venda: ";
+            lblPrecoTotal.TextAlign = ContentAlignment.MiddleRight;
             // 
             // frmVenda
             // 
@@ -133,6 +134,7 @@
             Controls.Add(lblQuantidade);
             Controls.Add(lblPreco);
             Controls.Add(cbxProduto);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "frmVenda";
             Text = "Cadastro de Vendas ";
             Load += frmVenda_Load;
@@ -150,7 +152,7 @@
         private NumericUpDown numQuantidade;
         private Button btnAddVenda;
         private DataGridView dgvCarrinho;
-        private Label lblPrecoTotal;
         private Button btnCadVenda;
+        private Label lblPrecoTotal;
     }
 }

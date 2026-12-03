@@ -57,8 +57,8 @@ namespace ProjetoVenda.controle
                     //repete em toda pagina
                     pagina.Header().Column(coluna =>
                     {
-                        coluna.Item().AlignCenter().Text("Mercadinho da Cristina").SemiBold().FontSize(15);
-                        coluna.Item().PaddingBottom(6).AlignCenter().Text("CNPJ: 00.000.000./0000-00").SemiBold().FontSize(7.5f);
+                        coluna.Item().AlignCenter().Text("Sonho de Chocolate").SemiBold().FontSize(15);
+                        coluna.Item().PaddingBottom(6).AlignCenter().Text("CNPJ: 48.273.915/0001-05").SemiBold().FontSize(7.5f);
                         coluna.Item().PaddingBottom(6).AlignCenter().Text(@"Endereço: Rua Florinda de Alves, N°1540
 Votorantim/SP - CEP: 00000-00").FontSize(5.5f);
                         coluna.Item().PaddingBottom(6).LineHorizontal(1f);
@@ -119,7 +119,7 @@ Votorantim/SP - CEP: 00000-00").FontSize(5.5f);
                     {
                         coluna.Item().LineHorizontal(0.5f);
                         coluna.Item().Text($"DATA: {data:dd/MM/yyyy HH:mm:ss}").FontSize(5).Bold();
-                        coluna.Item().AlignCenter().Text("Mercadinho da Cristina agradece sua compra, volte sempre!").FontSize(6).Italic();
+                        coluna.Item().AlignCenter().Text("Sonho de Chocolate agradece sua compra, volte sempre!").FontSize(6).Italic();
                     });
                 });
 

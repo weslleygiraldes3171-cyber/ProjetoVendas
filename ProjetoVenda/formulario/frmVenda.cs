@@ -178,11 +178,14 @@ namespace ProjetoVenda.view
                 bool resposta = vendaControle.cadVenda(this.carrinho);
                 if (resposta)
                 {
-                    carrinho.Clear();
+                   
                     frmVenda_Load(this, EventArgs.Empty);
                     atualizarCarrinho();
                     MessageBox.Show("Venda cadastrada com sucesso!!!");
-                    
+                    var documento = relatorio.gerarNota(carrinho);
+                    relatorio.salvarPdf(documento);
+                    carrinho.Clear();
+
                     //relatorio.salvarPdf();
                 }
                 else

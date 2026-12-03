@@ -25,18 +25,18 @@ namespace ProjetoVenda.formulario
 
         private void BaixarRelatorio_Click(object sender, EventArgs e)
         {
-            int mes = Convert.ToInt32(this.txtMes.Text);
-            int ano = Convert.ToInt32(this.txtAno.Text);
             try
             {
+                int mes = Convert.ToInt32(this.txtMes.Text);
+                int ano = Convert.ToInt32(this.txtAno.Text);
                 List<Venda> lista = vendaControle.listarVendasMes(mes, ano);
                 var documento = relatorio.gerarRelatorioMensal(lista);
                 relatorio.salvarPdf(documento);
+
             }catch(Exception ex)
             {
                 MessageBox.Show("Data invalida");
             }
-            
 
         }
     }
